@@ -85,25 +85,9 @@ export default class Email implements EmailProps {
   public address?: string;
   /** @inheritDoc EmailProps.domain */
   public domain?: string;
-  /**
-   * The date and time that the end user completed the most recent verification
-   * of the email address, if known. Set this only if
-   * `wasVerificationSuccessful` is `true`. The time must not be before
-   * 1970-01-01T00:00:00Z or more than two days in the future. The web service
-   * ignores a time outside this range and returns a warning.
-   */
+  /** @inheritDoc EmailProps.verificationTime */
   public verificationTime?: Date;
-  /**
-   * Whether the end user has verified that they control the email address, as
-   * of the time of the event, for example by confirming a link sent to the
-   * address. Set this to `true` if your system considers the email address
-   * verified as of the time of the event. An earlier completed verification
-   * still counts, even if a newer attempt is pending or failed. Set it to
-   * `false` if the email address is not verified. This includes one whose only
-   * verification is pending or failed, and one that you did not try to verify.
-   * Omitting this is not equivalent to `false`. If your system does not track
-   * email verification, omit this.
-   */
+  /** @inheritDoc EmailProps.wasVerificationSuccessful */
   public wasVerificationSuccessful?: boolean;
 
   private static readonly typoDomains: { [key: string]: string } = {
