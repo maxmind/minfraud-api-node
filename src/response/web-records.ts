@@ -108,6 +108,7 @@ export interface EmailWebRecord {
 }
 
 export interface ShippingAddressWebRecord {
+  /** @deprecated This property will be removed in 10.0.0. */
   readonly is_high_risk: boolean;
   readonly is_postal_in_city?: boolean;
   readonly latitude: number;
