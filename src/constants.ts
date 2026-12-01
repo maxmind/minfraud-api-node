@@ -28,7 +28,7 @@ export enum DeliverySpeed {
 export enum PhoneVerificationMethod {
   /**
    * A one-time code delivered to the phone number by SMS, an automated voice
-   * call, or a messaging app, and entered by the user.
+   * call, or a messaging app, for the user to enter.
    */
   DeliveredCode = 'delivered_code',
   /**

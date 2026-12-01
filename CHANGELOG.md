@@ -1,6 +1,25 @@
 CHANGELOG
 =========
 
+9.3.0 (unreleased)
+------------------
+
+* Updated the documentation for the email and phone verification inputs. Set
+  `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
+  if your system considers the email address or phone number verified as of
+  the time of the event. Set them to `false` if it is not verified, for
+  example if its only verification is pending or failed. If your system does
+  not track verification, leave them unset. Set a verification time only when
+  the value is `true`.
+* Exported the request property types from the package root: `AccountProps`,
+  `CreditCardProps`, `DeviceProps`, `EmailProps`, `EventProps`,
+  `LocationProps`, `OrderProps`, `PaymentProps`, `ShippingProps`,
+  `ShoppingCartItemProps`, `TransactionProps`, and `TransactionReportProps`.
+  The API documentation now shows the descriptions of the request properties
+  that inherit them from these types.
+* The package now keeps the documentation comments in its type declarations,
+  so editors show them.
+
 9.2.1 (2026-11-18)
 ------------------
 
