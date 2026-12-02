@@ -335,17 +335,19 @@ export interface Phone {
  */
 export interface ShippingAddress {
   /**
-   * This property is `true` if the shipping address is in the IP country. The
-   * property is `false` when the address is not in the IP country. If the
-   * shipping address could not be parsed or was not provided or the IP address
-   * could not be geolocated, then the property is `null`.
+   * This is `true` if the shipping address is associated with fraudulent
+   * transactions. The minFraud web service deprecated this field. This is
+   * `undefined` when the web service does not return it.
+   *
+   * @category Deprecated
+   * @deprecated This property will be removed in 10.0.0.
    */
   readonly isHighRisk: boolean;
   /**
    * This property is `true` if the postal code provided with the address is in
    * the city for the address. The property is `false` when the postal code is
    * not in the city. If the address was not provided or could not be parsed,
-   * the property will be `null`.
+   * the property is `undefined`.
    */
   readonly isPostalInCity?: boolean;
   /**
@@ -368,7 +370,7 @@ export interface ShippingAddress {
    * This property is `true` if the address is in the IP country. The property
    * is `false` when the address is not in the IP country. If the address could
    * not be parsed or was not provided or if the IP address could not be
-   * geolocated, the property will be `null`.
+   * geolocated, the property is `undefined`.
    */
   readonly isInIpCountry?: boolean;
 }
@@ -378,7 +380,7 @@ export interface BillingAddress {
    * This property is `true` if the postal code provided with the address is in
    * the city for the address. The property is `false` when the postal code is
    * not in the city. If the address was not provided or could not be parsed,
-   * the property will be `null`.
+   * the property is `undefined`.
    */
   readonly isPostalInCity?: boolean;
   /**
@@ -397,7 +399,7 @@ export interface BillingAddress {
    * This property is `true` if the address is in the IP country. The property
    * is `false` when the address is not in the IP country. If the address could
    * not be parsed or was not provided or if the IP address could not be
-   * geolocated, the property will be `null`.
+   * geolocated, the property is `undefined`.
    */
   readonly isInIpCountry?: boolean;
 }

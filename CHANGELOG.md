@@ -4,6 +4,9 @@ CHANGELOG
 9.3.0 (unreleased)
 ------------------
 
+* Deprecated the `isHighRisk` property on `response.shippingAddress`. The
+  minFraud web service is removing the `shipping_address.is_high_risk` field
+  from its responses. The property will be removed in 10.0.0.
 * Updated the documentation for the email and phone verification inputs. Set
   `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
   if your system considers the email address or phone number verified as of
