@@ -104,8 +104,8 @@ is continually used to improve the accuracy of our fraud detection algorithms.
 
 To use the Report Transactions API, create a new `TransactionReport` object. A
 valid tag and at least one of the following are required parameters:
-IP address, maxmind ID, minfraud ID, or transaction ID. Additional key values
-may also be set, as documented below.
+transaction ID, minfraud ID, or maxmind ID. Additional key values may also be
+set, as documented below.
 
 See the API documentation for more details.
 
@@ -115,7 +115,6 @@ See the API documentation for more details.
 
     // The following key/values are not mandatory but are encouraged
     chargebackCode: 'the string provided by your payment processor indicating the reason for the chargeback',
-    ipAddress: '81.2.69.160',
     maxmindId: '12345678',
     minfraudId: '58fa38d8-4b87-458b-a22b-f00eda1aa20d',
     notes: 'some notes',

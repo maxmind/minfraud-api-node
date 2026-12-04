@@ -965,8 +965,8 @@ describe('WebServiceClient', () => {
   describe('reportTransaction', () => {
     it('handles bare minimum request', async () => {
       const report = new TransactionReport({
-        ipAddress: '1.1.1.1',
         tag: Constants.Tag.CHARGEBACK,
+        transactionId: 'abc123',
       });
 
       expect.assertions(1);
@@ -987,11 +987,14 @@ describe('WebServiceClient', () => {
         transactionId: 'what the',
       });
 
-      expect.assertions(1);
+      expect.assertions(2);
 
-      const { client } = clientWith(() => new Response(null, { status: 204 }));
+      const { client, requests } = clientWith(
+        () => new Response(null, { status: 204 })
+      );
 
       await expect(client.reportTransaction(report)).resolves.toBeUndefined();
+      expect(requests[0].init!.body).toContain('"ip_address":"1.1.1.1"');
     });
   });
 
