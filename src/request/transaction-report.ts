@@ -103,9 +103,10 @@ export default class TransactionReport {
       );
     }
 
-    this.ipAddress = transactionReport.ipAddress;
     this.tag = transactionReport.tag;
     Object.assign(this, transactionReport);
+    // Treat an empty IP address as absent, so it is not sent.
+    this.ipAddress = transactionReport.ipAddress || undefined;
   }
 
   public toString(): string {

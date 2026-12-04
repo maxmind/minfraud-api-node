@@ -14,6 +14,15 @@ describe('Device()', () => {
     expect(report).toThrow('transactionReport.ipAddress');
   });
 
+  it('does not send an empty TransactionReport.ipAddress', () => {
+    const report = new TransactionReport({
+      ipAddress: '',
+      tag: Tag.CHARGEBACK,
+      transactionId: 'abc123',
+    });
+    expect(report.toString()).not.toContain('ip_address');
+  });
+
   it('throws an error if TransactionReport.tag is not valid', () => {
     const report = () =>
       new TransactionReport({
