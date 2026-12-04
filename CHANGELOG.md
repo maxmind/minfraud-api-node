@@ -7,6 +7,10 @@ CHANGELOG
 * Deprecated the `isHighRisk` property on `response.shippingAddress`. The
   minFraud web service is removing the `shipping_address.is_high_risk` field
   from its responses. The property will be removed in 10.0.0.
+* Deprecated the `ipAddress` property on `TransactionReport`. An IP address
+  does not reliably identify a transaction, because IP addresses are shared
+  and change. Use `transactionId`, `minfraudId`, or `maxmindId` instead. The
+  property will be removed in 10.0.0.
 * Updated the documentation for the email and phone verification inputs. Set
   `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
   if your system considers the email address or phone number verified as of
