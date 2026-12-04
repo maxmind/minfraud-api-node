@@ -3,7 +3,7 @@ import { Tag } from '../constants.js';
 import { ArgumentError } from '../errors.js';
 import TransactionReport from './transaction-report.js';
 
-describe('Device()', () => {
+describe('TransactionReport()', () => {
   it('throws an error if TransactionReport.ipAddress is not valid', () => {
     const report = () =>
       new TransactionReport({
@@ -65,7 +65,7 @@ describe('Device()', () => {
   it('constructs with transactionId', () => {
     expect(() => {
       new TransactionReport({
-        minfraudId: 'abc123',
+        transactionId: 'abc123',
         tag: Tag.CHARGEBACK,
       });
     }).not.toThrow();
