@@ -10,25 +10,28 @@ export interface TransactionReportProps {
    */
   chargebackCode?: string;
   /**
-   * The IP address of the customer placing the order. This field is not
-   * required if you provide at least one of the transaction's minfraudId,
-   * maxmindId, or transactionId. You are encouraged to provide it, if
-   * possible.
+   * The IP address of the customer placing the order. An IP address does not
+   * reliably identify a transaction, because IP addresses are shared and
+   * change.
+   *
+   * @category Deprecated
+   * @deprecated Use `transactionId`, `minfraudId`, or `maxmindId` instead.
+   * This property will be removed in 10.0.0.
    */
   ipAddress?: string;
   /**
    * A unique eight character string identifying a minFraud Standard or
    * Premium request. These IDs are returned in the maxmindID field of a
-   * response for a successful minFraud request. This field is not required,
-   * but you are encouraged to provide it, if possible.
+   * response for a successful minFraud request. This field is not required
+   * if you provide the transaction's minfraudId or transactionId. You are
+   * encouraged to provide it, if possible.
    */
   maxmindId?: string;
   /**
    * A UUID that identifies a minFraud Score, minFraud Insights, or minFraud
    * Factors request. This ID is returned at /id in the response. This field
-   * is not required if you provide at least one of the transaction's ipAddress,
-   * minfraudId, or transactionId. You are encouraged to provide
-   * it, if possible.
+   * is not required if you provide the transaction's maxmindId or
+   * transactionId. You are encouraged to provide it, if possible.
    */
   minfraudId?: string;
   /**
@@ -44,8 +47,8 @@ export interface TransactionReportProps {
   tag: Tag;
   /**
    * The transaction ID you originally passed to minFraud. This field is not
-   * required if you provide at least one of the transaction's ipAddress,
-   * minfraudId, or maxmindId. You are encouraged to provide it, if possible.
+   * required if you provide the transaction's minfraudId or maxmindId. You
+   * are encouraged to provide it, if possible.
    */
   transactionId?: string;
 }
@@ -53,7 +56,12 @@ export interface TransactionReportProps {
 export default class TransactionReport {
   /** @inheritDoc TransactionReportProps.chargebackCode */
   public chargebackCode?: string;
-  /** @inheritDoc TransactionReportProps.ipAddress */
+  /**
+   * @inheritDoc TransactionReportProps.ipAddress
+   * @category Deprecated
+   * @deprecated Use `transactionId`, `minfraudId`, or `maxmindId` instead.
+   * This property will be removed in 10.0.0.
+   */
   public ipAddress?: string;
   /** @inheritDoc TransactionReportProps.maxmindId */
   public maxmindId?: string;
@@ -75,7 +83,7 @@ export default class TransactionReport {
       !transactionReport.transactionId
     ) {
       throw new ArgumentError(
-        'The report must contain at least one of the following fields: `ipAddress`, `maxmindId`, `minfraudId`, `transactionId`.'
+        'The report must contain at least one of the following fields: `maxmindId`, `minfraudId`, `transactionId`.'
       );
     }
 
@@ -96,9 +104,10 @@ export default class TransactionReport {
       );
     }
 
-    this.ipAddress = transactionReport.ipAddress;
     this.tag = transactionReport.tag;
     Object.assign(this, transactionReport);
+    // Treat an empty IP address as absent, so it is not sent.
+    this.ipAddress = transactionReport.ipAddress || undefined;
   }
 
   public toString(): string {
