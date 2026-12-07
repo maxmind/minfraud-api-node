@@ -58,6 +58,7 @@ export default class TransactionReport {
   public chargebackCode?: string;
   /**
    * @inheritDoc TransactionReportProps.ipAddress
+   * @category Deprecated
    * @deprecated Use `transactionId`, `minfraudId`, or `maxmindId` instead.
    * This property will be removed in 10.0.0.
    */
