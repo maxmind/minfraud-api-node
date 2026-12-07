@@ -11,8 +11,9 @@ CHANGELOG
   does not reliably identify a transaction, because IP addresses are shared
   and change. Use `transactionId`, `minfraudId`, or `maxmindId` instead. The
   property will be removed in 10.0.0.
-* `TransactionReport` no longer sends an empty `ip_address` to the web
-  service when `ipAddress` is an empty string.
+* The `TransactionReport` constructor now treats an empty `ipAddress` as
+  absent, so the report does not send an empty `ip_address` to the web
+  service.
 * Updated the documentation for the email and phone verification inputs. Set
   `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
   if your system considers the email address or phone number verified as of
